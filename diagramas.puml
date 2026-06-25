@@ -1,0 +1,45 @@
+﻿@startuml
+' Diagrama de Clases - AgroSoft
+
+class User {
+    +id: int
+    +username: string
+    +password: string
+    +email: string
+    +is_staff: bool
+    +is_superuser: bool
+}
+
+class Perfil {
+    +id: int
+    +user_id: int
+    +rol: string
+    +telefono: string
+    +direccion: string
+    +ciudad: string
+}
+
+class Categoria {
+    +id: int
+    +nombre: string
+    +slug: string
+    +tipo: string
+    +descripcion: text
+    +estado: string
+    +icono: string
+    +orden: int
+}
+
+class Cliente {
+    +id: int
+    +first_name: string
+    +last_name: string
+    +email: string
+    +phone_number: string
+    +address: string
+    +city: string
+    +state: string
+}
+
+User ||--|| Perfil
+@enduml
