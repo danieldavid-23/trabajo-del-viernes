@@ -1,0 +1,33 @@
+@startuml strategy
+!theme plain
+
+interface Validator {
+    +{abstract} validate(value): boolean
+}
+
+class UsernameValidator {
+    +validate(username): boolean
+}
+
+class PasswordValidator {
+    +validate(password): boolean
+}
+
+class EmailValidator {
+    +validate(email): boolean
+}
+
+Validator <|-- UsernameValidator
+Validator <|-- PasswordValidator
+Validator <|-- EmailValidator
+
+class RegistroForm {
+    +clean_username()
+    +clean_password1()
+    +clean_email()
+}
+
+RegistroForm ..> UsernameValidator : usa
+RegistroForm ..> PasswordValidator : usa
+RegistroForm ..> EmailValidator : usa
+@enduml

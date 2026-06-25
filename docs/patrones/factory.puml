@@ -1,0 +1,29 @@
+@startuml factory
+!theme plain
+
+abstract class BaseForm {
+    +is_valid(): boolean
+    +save(): model
+}
+
+class RegistroForm {
+    +save(): User
+}
+
+class LoginForm {
+    +clean(): boolean
+}
+
+class CategoriaForm {
+    +save(): Categoria
+}
+
+BaseForm <|-- RegistroForm
+BaseForm <|-- LoginForm
+BaseForm <|-- CategoriaForm
+
+note right of BaseForm
+  Factory Method
+  - creación de formularios
+end note
+@enduml

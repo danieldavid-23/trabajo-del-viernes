@@ -1,0 +1,16 @@
+@startuml singleton
+!theme plain
+
+class DjangoSettings {
+    -{static} _instance: DjangoSettings
+    +{static} get_instance(): DjangoSettings
+    +DATABASES: dict
+    +INSTALLED_APPS: list
+    +DEBUG: boolean
+}
+
+note right of DjangoSettings
+  Configuración singleton
+  accedida globalmente
+end note
+@enduml

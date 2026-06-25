@@ -1,0 +1,19 @@
+@startuml decorator
+!theme plain
+
+class ViewFunc {
+    +{abstract} __call__(request): response
+}
+
+class role_required {
+    -allowed_roles: list
+    +wrapper(request): response
+}
+
+ViewFunc <|-- role_required : decorador
+
+note right of role_required
+  Verifica rol del usuario
+  antes de ejecutar vista
+end note
+@enduml

@@ -1,0 +1,235 @@
+﻿{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Registro - AgroSoft{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center align-items-center min-vh-75">
+    <div class="col-md-6 col-lg-5">
+        <div class="card shadow-lg border-0">
+            <div class="card-header bg-gradient-success text-white text-center py-4">
+                <div class="mb-2">
+                    <i class="fas fa-seedling fa-3x"></i>
+                </div>
+                <h3 class="mb-0 fw-bold">Crear Cuenta</h3>
+                <p class="mb-0 opacity-75">Únete a AgroSoft y gestiona tus productos agrícolas</p>
+                {% if user.is_authenticated %}
+                    <div class="mt-2">
+                        <span class="badge bg-warning text-dark">
+                            <i class="fas fa-exclamation-triangle me-1"></i>
+                            Ya estás registrado
+                        </span>
+                    </div>
+                {% endif %}
+            </div>
+            <div class="card-body p-4">
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    
+                    <!-- Mostrar mensaje de que solo hay un administrador -->
+                    <div class="alert alert-info mb-4">
+                        <i class="fas fa-info-circle me-2"></i>
+                        <strong>Nota:</strong> El sistema solo tiene un administrador. 
+                        Los usuarios pueden registrarse como <strong>Productor</strong>, 
+                        <strong>Cliente</strong> o <strong>Usuario Normal</strong>.
+                    </div>
+                    
+                    {% for field in form %}
+                    <div class="mb-3">
+                        <label for="{{ field.id_for_label }}" class="form-label fw-semibold">
+                            <i class="fas fa-{% if field.name == 'username' %}user{% elif field.name == 'email' %}envelope{% elif field.name == 'rol' %}user-tag{% elif field.name == 'password1' %}lock{% elif field.name == 'password2' %}check-double{% endif %} me-1"></i>
+                            {{ field.label }}
+                            {% if field.field.required %}
+                                <span class="text-danger">*</span>
+                            {% endif %}
+                        </label>
+                        {{ field }}
+                        
+                        {% if field.help_text %}
+                            <div class="help-text mt-1">
+                                {{ field.help_text|safe }}
+                            </div>
+                        {% endif %}
+                        
+                        {% if field.errors %}
+                            <div class="text-danger small mt-2 p-2 bg-danger bg-opacity-10 rounded-3">
+                                {% for error in field.errors %}
+                                    <div><i class="fas fa-exclamation-circle me-1"></i>{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                    
+                    <div class="d-grid gap-2 mt-4">
+                        <button type="submit" class="btn btn-success btn-lg">
+                            <i class="fas fa-user-plus me-2"></i>Registrarse
+                        </button>
+                    </div>
+                </form>
+                
+                <hr class="my-4">
+                
+                <p class="text-center mb-0">
+                    ¿Ya tienes cuenta? 
+                    <a href="{% url 'accounts:login' %}" class="text-success fw-semibold text-decoration-none">
+                        <i class="fas fa-sign-in-alt me-1"></i>Inicia Sesión
+                    </a>
+                </p>
+            </div>
+        </div>
+        
+        <div class="text-center mt-4">
+            <div class="row g-2 justify-content-center">
+                <div class="col-auto">
+                    <span class="badge bg-success bg-opacity-10 text-success p-2">
+                        <i class="fas fa-shield-alt me-1"></i> Seguro
+                    </span>
+                </div>
+                <div class="col-auto">
+                    <span class="badge bg-success bg-opacity-10 text-success p-2">
+                        <i class="fas fa-lock me-1"></i> Privacidad
+                    </span>
+                </div>
+                <div class="col-auto">
+                    <span class="badge bg-success bg-opacity-10 text-success p-2">
+                        <i class="fas fa-leaf me-1"></i> Agrícola
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .bg-gradient-success {
+        background: linear-gradient(135deg, #1B5E20, #2E7D32, #388E3C);
+    }
+    .min-vh-75 {
+        min-height: 75vh;
+    }
+    .card {
+        border-radius: 16px;
+        overflow: hidden;
+        transition: all 0.3s;
+    }
+    .card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 20px 60px rgba(46, 125, 50, 0.15) !important;
+    }
+    .card-header {
+        border-bottom: none;
+    }
+    .form-control, .form-select {
+        border-radius: 10px;
+        padding: 12px 16px;
+        border: 2px solid #e0e0e0;
+        transition: all 0.3s;
+        font-size: 1rem;
+    }
+    .form-control:focus, .form-select:focus {
+        border-color: #2E7D32;
+        box-shadow: 0 0 0 0.2rem rgba(46, 125, 50, 0.25);
+        transform: scale(1.01);
+    }
+    .btn-success {
+        border-radius: 10px;
+        padding: 12px;
+        font-weight: 600;
+        transition: all 0.3s;
+        background: linear-gradient(135deg, #2E7D32, #388E3C);
+        border: none;
+    }
+    .btn-success:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(46, 125, 50, 0.4);
+        background: linear-gradient(135deg, #1B5E20, #2E7D32);
+    }
+    .help-text {
+        background: #f8f9fa;
+        border-radius: 10px;
+        padding: 12px 16px;
+        border-left: 4px solid #2E7D32;
+    }
+    .password-requirements {
+        font-size: 0.9rem;
+    }
+    .password-requirements .fa-check-circle {
+        color: #2E7D32;
+    }
+    .password-requirements .fa-exclamation-triangle {
+        color: #f59e0b;
+    }
+    .badge {
+        font-weight: 500;
+        padding: 8px 16px;
+        border-radius: 20px;
+    }
+    .alert-info {
+        background: linear-gradient(135deg, #E3F2FD, #BBDEFB);
+        color: #0D47A1;
+        border-left: 4px solid #0d6efd;
+        border-radius: 10px;
+    }
+    
+    @keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    .card {
+        animation: slideUp 0.6s ease-out;
+    }
+    
+    @media (max-width: 576px) {
+        .card-body {
+            padding: 1.5rem !important;
+        }
+        .min-vh-75 {
+            min-height: auto;
+            padding: 2rem 0;
+        }
+        .btn-success {
+            font-size: 1rem;
+        }
+    }
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Mostrar/ocultar contraseña
+    const passwordFields = document.querySelectorAll('input[type="password"]');
+    passwordFields.forEach(field => {
+        const wrapper = field.closest('.mb-3');
+        const toggleBtn = document.createElement('button');
+        toggleBtn.type = 'button';
+        toggleBtn.className = 'btn btn-outline-secondary btn-sm position-absolute end-0 top-50 translate-middle-y me-3';
+        toggleBtn.innerHTML = '<i class="fas fa-eye"></i>';
+        toggleBtn.style.zIndex = '10';
+        toggleBtn.style.border = 'none';
+        toggleBtn.style.background = 'transparent';
+        toggleBtn.style.color = '#6c757d';
+        toggleBtn.style.padding = '4px 8px';
+        
+        field.style.paddingRight = '45px';
+        wrapper.style.position = 'relative';
+        wrapper.appendChild(toggleBtn);
+        
+        toggleBtn.addEventListener('click', function() {
+            if (field.type === 'password') {
+                field.type = 'text';
+                this.innerHTML = '<i class="fas fa-eye-slash"></i>';
+            } else {
+                field.type = 'password';
+                this.innerHTML = '<i class="fas fa-eye"></i>';
+            }
+        });
+    });
+});
+</script>
+{% endblock %}

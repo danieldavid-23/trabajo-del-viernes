@@ -1,0 +1,185 @@
+﻿{% extends 'base.html' %}
+
+{% block title %}Dashboard - AgroSoft{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-gradient-success text-white py-4">
+                    <div class="d-flex align-items-center gap-3">
+                        <i class="fas {{ dashboard_icon }} fa-3x"></i>
+                        <div>
+                            <h3 class="mb-0 fw-bold">{{ dashboard_title }}</h3>
+                            <p class="mb-0 opacity-75">{{ mensaje_bienvenida }}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row g-4">
+                        <!-- Información del usuario -->
+                        <div class="col-md-4">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-user-circle fa-4x text-success mb-3"></i>
+                                    <h5>{{ user.username }}</h5>
+                                    <p class="text-muted">{{ user.email }}</p>
+                                    <span class="badge bg-success">
+                                        <i class="fas fa-{% if perfil.rol == 'ADMIN' %}crown{% elif perfil.rol == 'PRODUCTOR' %}tractor{% elif perfil.rol == 'CLIENTE' %}shopping-cart{% else %}user{% endif %} me-1"></i>
+                                        {{ perfil.get_rol_display }}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Estadísticas -->
+                        <div class="col-md-8">
+                            <div class="row g-3">
+                                <div class="col-6">
+                                    <div class="card border-0 shadow-sm">
+                                        <div class="card-body">
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <div>
+                                                    <h6 class="text-muted">Total Categorías</h6>
+                                                    <h2 class="mb-0">{{ total_categorias }}</h2>
+                                                </div>
+                                                <i class="fas fa-tags fa-2x text-success opacity-50"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="card border-0 shadow-sm">
+                                        <div class="card-body">
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <div>
+                                                    <h6 class="text-muted">Categorías Activas</h6>
+                                                    <h2 class="mb-0">{{ categorias_activas }}</h2>
+                                                </div>
+                                                <i class="fas fa-check-circle fa-2x text-success opacity-50"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Acciones según rol -->
+                            <div class="mt-3">
+                                <div class="card border-0 shadow-sm">
+                                    <div class="card-body">
+                                        <h6 class="mb-3">Acciones Rápidas</h6>
+                                        <div class="d-flex flex-wrap gap-2">
+                                            {% if perfil.rol == 'ADMIN' or perfil.rol == 'PRODUCTOR' %}
+                                                <a href="{% url 'categorias:create' %}" class="btn btn-success">
+                                                    <i class="fas fa-plus-circle me-1"></i> Nueva Categoría
+                                                </a>
+                                            {% endif %}
+                                            {% if perfil.rol == 'ADMIN' %}
+                                                <a href="/admin/" class="btn btn-warning">
+                                                    <i class="fas fa-cog me-1"></i> Panel Admin
+                                                </a>
+                                            {% endif %}
+                                            <a href="{% url 'categorias:list' %}" class="btn btn-outline-success">
+                                                <i class="fas fa-list me-1"></i> Ver Categorías
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Funcionalidades según rol -->
+                    <div class="mt-4">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-body">
+                                <h6 class="mb-3">Tus Funcionalidades</h6>
+                                <div class="row g-2">
+                                    {% if perfil.rol == 'ADMIN' %}
+                                        <div class="col-md-3">
+                                            <div class="p-3 bg-success bg-opacity-10 rounded-3 text-center">
+                                                <i class="fas fa-crown fa-2x text-success mb-2"></i>
+                                                <p class="mb-0 small">Administración Total</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="p-3 bg-success bg-opacity-10 rounded-3 text-center">
+                                                <i class="fas fa-users fa-2x text-success mb-2"></i>
+                                                <p class="mb-0 small">Gestionar Usuarios</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="p-3 bg-success bg-opacity-10 rounded-3 text-center">
+                                                <i class="fas fa-chart-bar fa-2x text-success mb-2"></i>
+                                                <p class="mb-0 small">Reportes</p>
+                                            </div>
+                                        </div>
+                                    {% endif %}
+                                    
+                                    {% if perfil.rol == 'PRODUCTOR' %}
+                                        <div class="col-md-3">
+                                            <div class="p-3 bg-success bg-opacity-10 rounded-3 text-center">
+                                                <i class="fas fa-plus-circle fa-2x text-success mb-2"></i>
+                                                <p class="mb-0 small">Crear Categorías</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="p-3 bg-success bg-opacity-10 rounded-3 text-center">
+                                                <i class="fas fa-edit fa-2x text-success mb-2"></i>
+                                                <p class="mb-0 small">Editar Categorías</p>
+                                            </div>
+                                        </div>
+                                    {% endif %}
+                                    
+                                    {% if perfil.rol == 'CLIENTE' %}
+                                        <div class="col-md-3">
+                                            <div class="p-3 bg-success bg-opacity-10 rounded-3 text-center">
+                                                <i class="fas fa-search fa-2x text-success mb-2"></i>
+                                                <p class="mb-0 small">Explorar Productos</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="p-3 bg-success bg-opacity-10 rounded-3 text-center">
+                                                <i class="fas fa-shopping-cart fa-2x text-success mb-2"></i>
+                                                <p class="mb-0 small">Realizar Pedidos</p>
+                                            </div>
+                                        </div>
+                                    {% endif %}
+                                    
+                                    <div class="col-md-3">
+                                        <div class="p-3 bg-success bg-opacity-10 rounded-3 text-center">
+                                            <i class="fas fa-eye fa-2x text-success mb-2"></i>
+                                            <p class="mb-0 small">Ver Catálogo</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .bg-gradient-success {
+        background: linear-gradient(135deg, #1B5E20, #2E7D32, #388E3C);
+    }
+    .card {
+        border-radius: 12px;
+        transition: all 0.3s;
+    }
+    .card:hover {
+        transform: translateY(-2px);
+    }
+    .bg-opacity-10 {
+        background-color: rgba(46, 125, 50, 0.08) !important;
+    }
+    .badge {
+        padding: 8px 16px;
+        border-radius: 20px;
+    }
+</style>
+{% endblock %}

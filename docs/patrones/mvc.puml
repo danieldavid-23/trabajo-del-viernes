@@ -1,0 +1,23 @@
+@startuml mvc
+!theme plain
+
+package "Django MTV" {
+    class Model {
+        +datos: object
+        +validaciones(): boolean
+    }
+    
+    class View {
+        +procesar_solicitud(): response
+        +aplicar_lógica(): context
+    }
+    
+    class Template {
+        +renderizar(context): html
+    }
+}
+
+Model --> View : datos
+View --> Template : contexto
+Template --> View : respuesta renderizada
+@enduml

@@ -1,0 +1,26 @@
+@startuml observer
+!theme plain
+
+class MessageFramework {
+    +info(request, msg): void
+    +success(request, msg): void
+    +error(request, msg): void
+}
+
+class Request {
+    +user: User
+    +messages: list
+}
+
+class View {
+    +add_message(): void
+}
+
+class Template {
+    +display_messages(): html
+}
+
+View --> MessageFramework : agrega
+Request --> MessageFramework : almacena
+Template --> Request : muestra
+@enduml

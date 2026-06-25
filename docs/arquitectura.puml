@@ -1,0 +1,88 @@
+@startuml arquitectura
+!theme plain
+skinparam backgroundColor #FFFFFF
+
+title Diagrama de Arquitectura - AgroSoft
+
+package "Cliente" {
+    [Navegador Web] as browser
+}
+
+package "Servidor de Aplicación" {
+    [Django Application] as django
+    [Gunicorn/uWSGI] as server
+}
+
+package "AgroSoft - Módulos Django" {
+    package "accounts" {
+        [Views] as acc_views
+        [Models] as acc_models
+        [Forms] as acc_forms
+        [URLs] as acc_urls
+    }
+    
+    package "categorias" {
+        [Views] as cat_views
+        [Models] as cat_models
+        [Forms] as cat_forms
+        [URLs] as cat_urls
+    }
+    
+    package "clientes" {
+        [Models] as cli_models
+    }
+    
+    package "productos" {
+        [URLs] as prod_urls
+    }
+    
+    package "ventas" {
+        [URLs] as vent_urls
+    }
+}
+
+package "Base de Datos" {
+    database "MySQL" as mysql
+    [auth_user] as user_table
+    [accounts_perfil] as perfil_table
+    [categorias_categoria] as categoria_table
+    [clientes_website_record] as cliente_table
+}
+
+package "Middleware" {
+    [Session Middleware] as session
+    [Auth Middleware] as auth
+    [CSRF Middleware] as csrf
+    [Messages Framework] as messages
+}
+
+' Relaciones
+browser --> server : HTTP/HTTPS
+server --> django : WSGI
+django --> acc_views
+django --> cat_views
+django --> cli_models
+django --> prod_urls
+django --> vent_urls
+
+acc_views --> acc_models
+acc_views --> acc_forms
+acc_models --> perfil_table
+
+cat_views --> cat_models
+cat_views --> cat_forms
+cat_models --> categoria_table
+
+cli_models --> cliente_table
+
+acc_models --> user_table : Extends
+
+session -[#blue]-> django : Middleware
+auth -[#blue]-> django : Middleware
+csrf -[#blue]-> django : Middleware
+messages -[#green]-> django : Framework
+
+acc_views ..> auth : @login_required
+cat_views ..> auth : LoginRequiredMixin
+
+@enduml

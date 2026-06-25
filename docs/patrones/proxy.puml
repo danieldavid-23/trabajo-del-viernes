@@ -1,0 +1,21 @@
+@startuml proxy
+!theme plain
+
+class View {
+    +execute(): response
+}
+
+class AuthProxy {
+    -view: View
+    +execute(): response
+    +check_permissions(): boolean
+}
+
+View --> AuthProxy : protege
+
+note right of AuthProxy
+  Proxy Pattern
+  - Control de acceso
+  - Autorización basada en roles
+end note
+@enduml

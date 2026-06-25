@@ -1,0 +1,103 @@
+@startuml clases
+!theme plain
+skinparam backgroundColor #FFFFFF
+
+title Diagrama de Clases - AgroSoft
+
+' Modelo User de Django
+class User {
+    +id: int
+    +username: str
+    +email: str
+    +password: str
+    +first_name: str
+    +last_name: str
+}
+
+class Perfil {
+    +id: int
+    +rol: str
+    +telefono: str
+    +direccion: str
+    +ciudad: str
+    +fecha_registro: datetime
+    +__str__(): str
+}
+
+enum Roles {
+    ADMIN
+    PRODUCTOR
+    CLIENTE
+    USUARIO
+}
+
+class Categoria {
+    +id: int
+    +nombre: str
+    +slug: str
+    +tipo: str
+    +descripcion: str
+    +estado: str
+    +icono: str
+    +orden: int
+    +created_at: datetime
+    +updated_at: datetime
+    +save(): void
+    +__str__(): str
+}
+
+enum TipoProducto {
+    FRUTA
+    VERDURA
+    GRANO
+    TUBERCULO
+    HORTALIZA
+    OTRO
+}
+
+enum Estados {
+    ACTIVA
+    INACTIVA
+}
+
+class Cliente {
+    +created_at: datetime
+    +first_name: str
+    +last_name: str
+    +email: str
+    +phone_number: str
+    +address: str
+    +city: str
+    +state: str
+    +zip_code: str
+    +full_name: property
+    +phone: property
+    +__str__(): str
+}
+
+' Relaciones
+User "1" --> "1" Perfil : OneToOne
+Perfil --> Roles : usa
+Categoria --> TipoProducto : tipo
+Categoria --> Estados : estado
+
+' Estereotipos
+note right of User
+  <<Django Auth Model>>
+end note
+
+note right of Perfil
+  <<Model>>
+end note
+
+note right of Categoria
+  <<Model>>
+end note
+
+note bottom of Cliente
+  <<Model>>
+  Tabla: website_record
+  managed = False
+end note
+
+@enduml

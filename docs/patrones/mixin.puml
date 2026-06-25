@@ -1,0 +1,40 @@
+@startuml mixin
+!theme plain
+
+abstract class LoginRequiredMixin {
+    +dispatch(): response
+    +handle_no_permission(): redirect
+}
+
+class UserPassesTestMixin {
+    +test_func(): boolean
+}
+
+class ListView {
+    +get_queryset(): queryset
+    +paginate_by: int
+}
+
+class CreateView {
+    +form_valid(): response
+}
+
+class UpdateView {
+    +form_valid(): response
+}
+
+class DeleteView {
+    +delete(): response
+}
+
+LoginRequiredMixin <|-- UserPassesTestMixin
+UserPassesTestMixin <|-- CategoriaListView
+UserPassesTestMixin <|-- CategoriaCreateView
+UserPassesTestMixin <|-- CategoriaUpdateView
+UserPassesTestMixin <|-- CategoriaDeleteView
+
+ListView <|-- CategoriaListView
+CreateView <|-- CategoriaCreateView
+UpdateView <|-- CategoriaUpdateView
+DeleteView <|-- CategoriaDeleteView
+@enduml

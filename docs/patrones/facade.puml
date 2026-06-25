@@ -1,0 +1,30 @@
+@startuml facade
+!theme plain
+
+package "Base de Datos" {
+    class website_record {
+        +created_at: datetime
+        +first_name: str
+        +last_name: str
+        +email: str
+    }
+    
+    class mysql_connection
+    class raw_sql
+}
+
+class Cliente {
+    +full_name: property
+    +phone: property
+}
+
+Cliente ..> website_record : facade
+Cliente ..> mysql_connection : oculta
+Cliente ..> raw_sql : simplifica
+
+note right of Cliente
+  Facade Pattern
+  - Abstrae la tabla existente
+  - managed = False
+end note
+@enduml

@@ -1,0 +1,25 @@
+@startuml secuencia_login
+!theme plain
+
+actor Usuario
+participant "Navegador" as Browser
+participant "accounts/views" as Views
+participant "LoginForm" as Form
+participant "Django Auth" as Auth
+participant "Database" as DB
+
+Usuario -> Browser : GET /accounts/login/
+Browser -> Views : login_view(request)
+Views -> Form : LoginForm()
+Views --> Browser : render login.html
+
+Usuario -> Browser : POST credentials
+Browser -> Views : login_view(request, POST)
+Views -> Form : LoginForm(request.POST)
+Views -> Auth : authenticate()
+Auth -> DB : SELECT user
+DB --> Auth : user_data
+Auth --> Views : user_object
+Views -> Auth : login(request, user)
+Views --> Browser : redirect dashboard
+@enduml

@@ -1,0 +1,26 @@
+@startuml template_method
+!theme plain
+
+abstract class BaseView {
+    +{abstract} get_queryset()
+    +{abstract} get_context_data(): dict
+    +dispatch(): response
+}
+
+class CategoriaListView {
+    +get_queryset(): queryset
+    +get_context_data(): dict
+}
+
+class CategoriaCreateView {
+    +form_valid(): response
+}
+
+BaseView <|-- CategoriaListView
+BaseView <|-- CategoriaCreateView
+
+note right of CategoriaListView
+  Override del método
+  template get_queryset()
+end note
+@enduml

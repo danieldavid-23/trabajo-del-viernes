@@ -1,0 +1,113 @@
+﻿{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1><i class="fas fa-tags text-success me-2"></i>Categorías Agrícolas</h1>
+        <p class="text-muted">Gestiona las categorías de productos agrícolas</p>
+    </div>
+    {% if puede_crear %}
+    <a href="{% url 'categorias:create' %}" class="btn btn-success btn-lg">
+        <i class="fas fa-plus-circle me-2"></i>Nueva Categoría
+    </a>
+    {% endif %}
+</div>
+
+<!-- Información de usuario -->
+<div class="alert alert-info alert-dismissible fade show" role="alert">
+    <i class="fas fa-user-circle me-2"></i>
+    <strong>{{ user.username }}</strong> - 
+    <span class="badge bg-success">{{ user.perfil.get_rol_display }}</span>
+    <a href="{% url 'accounts:dashboard' %}" class="btn btn-sm btn-outline-success ms-2">
+        <i class="fas fa-chart-pie me-1"></i>Ver Dashboard
+    </a>
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+</div>
+
+<div class="card shadow">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>#</th>
+                        <th>Nombre</th>
+                        <th>Tipo</th>
+                        <th>Estado</th>
+                        <th>Icono</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for categoria in categorias %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td>
+                            <i class="fas {{ categoria.icono }} me-2"></i>
+                            {{ categoria.nombre }}
+                        </td>
+                        <td><span class="badge bg-info">{{ categoria.get_tipo_display }}</span></td>
+                        <td>
+                            {% if categoria.estado == 'ACTIVA' %}
+                                <span class="badge bg-success">Activa</span>
+                            {% else %}
+                                <span class="badge bg-danger">Inactiva</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if categoria.icono %}
+                                <i class="fas fa-{{ categoria.icono }} fa-2x text-success"></i>
+                            {% else %}
+                                <span class="text-muted">Sin icono</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if puede_editar %}
+                            <a href="{% url 'categorias:update' categoria.pk %}" class="btn btn-sm btn-warning">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                            {% endif %}
+                            {% if puede_eliminar %}
+                            <a href="{% url 'categorias:delete' categoria.pk %}" class="btn btn-sm btn-danger">
+                                <i class="fas fa-trash"></i>
+                            </a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-center py-4">
+                            <i class="fas fa-inbox fa-3x text-muted mb-3 d-block"></i>
+                            <p class="text-muted">No hay categorías registradas</p>
+                            {% if puede_crear %}
+                            <a href="{% url 'categorias:create' %}" class="btn btn-success">
+                                <i class="fas fa-plus-circle me-2"></i>Crear primera categoría
+                            </a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{% if is_paginated %}
+<nav aria-label="Page navigation" class="mt-4">
+    <ul class="pagination justify-content-center">
+        {% if page_obj.has_previous %}
+            <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}">Anterior</a></li>
+        {% endif %}
+        {% for num in page_obj.paginator.page_range %}
+            <li class="page-item {% if page_obj.number == num %}active{% endif %}">
+                <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+            </li>
+        {% endfor %}
+        {% if page_obj.has_next %}
+            <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}">Siguiente</a></li>
+        {% endif %}
+    </ul>
+</nav>
+{% endif %}
+{% endblock %}
